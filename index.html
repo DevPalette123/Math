@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عباقرة الرياضيات🧠</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+
+<style>
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #D6EAF8, #D7BDE2);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* صفحة تسجيل الاسم */
+  .center-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+  }
+
+  h1 {
+    color: #2C3E50;
+    font-size: 2.4em;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .login-box {
+  background: rgba(255,255,255,0.95);
+  padding: 25px 20px;
+  border-radius: 20px;
+  box-shadow: 0px 10px 30px rgba(0,0,0,0.15);
+  width: 80%;
+  max-width: 300px; /* 👈 تم تصغير العرض */
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+  
+
+  .login-box:hover {
+    transform: translateY(-5px);
+  }
+
+  input[type="text"] {
+    width: 85%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid #BDC3C7;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #3498DB;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #2E86C1;
+  }
+
+  /* صفحة الدروس */
+  #lessonsTitle {
+    margin-top: 20px;
+    font-size: 2em;
+    color: #2C3E50;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .lessons-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+    width: 90%;
+    max-width: 1000px;
+    margin-top: 20px;
+    margin-bottom: 120px; /* مساحة للانميشن أسفل الصفحة */
+  }
+
+  .lesson-btn {
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.15);
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #2C3E50;
+    font-weight: bold;
+  }
+
+  .lesson-btn:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0px 12px 30px rgba(0,0,0,0.25);
+  }
+
+  .emoji {
+    font-size: 45px;
+    margin-bottom: 12px;
+  }
+
+  /* الانميشن أسفل صفحة الدروس */
+  .animation-container {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    opacity: 0.7;
+    z-index: -1;
+  }
+
+  @media(max-width: 500px){
+    .lesson-btn{
+      padding: 15px;
+      font-size: 16px;
+    }
+    .emoji{
+      font-size: 35px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- صفحة تسجيل الاسم -->
+<div class="center-screen" id="loginBoxContainer">
+  <h1>عباقرة الرياضيات 🧠</h1>
+  <div class="login-box" id="loginBox">
+    <input type="text" id="studentName" placeholder="اكتب اسمك هنا">
+    <br>
+    <button onclick="login()">تسجيل الدخول</button>
+  </div>
+  <!-- الانميشن أعلى صفحة تسجيل الاسم -->
+  <dotlottie-wc src="https://lottie.host/98369d56-58f0-4dff-831c-f968035adac9/hnz2GNcR0J.lottie" 
+                style="width: 250px; height: 250px; margin-top: 20px;" autoplay loop>
+  </dotlottie-wc>
+</div>
+
+<!-- صفحة الدروس -->
+<h1 id="lessonsTitle" style="display:none;">عباقرة الرياضيات 🧠</h1>
+<div class="lessons-container" id="lessonsContainer" style="display:none;"></div>
+
+
+
+<script>
+const lessons = [
+  {name:"الجمع ➕", url:"https://drive.google.com/drive/folders/1RnwLpUn_AeithF6vqVUU6c4S9bN1rp-C", color:"#AED6F1"},
+  {name:"الطرح ➖", url:"https://drive.google.com/drive/folders/1UMA9dLpiIJGfNsX09uSsUlsuw5KIRFnT", color:"#F9E79F"},
+  {name:"الترتيب التصاعدي ⬆️", url:"https://drive.google.com/drive/folders/1h1QaBB6JkSuU1zBi0R-bHxaTBreZzTDO", color:"#A9DFBF"},
+  {name:"الترتيب التنازلي ⬇️", url:"https://drive.google.com/drive/folders/1NGZ34EgfpmqWreylOL7htnvn9K4bWWAG", color:"#F5B7B1"},
+  {name:"مقارنة الاعداد 🔢", url:"https://drive.google.com/drive/folders/1opLDIy3kI9HzxMT-0C0ryfEa66aAX5uW", color:"#D2B4DE"},
+  {name:"الاعداد الزوجية والفردية 🟢🔴", url:"https://drive.google.com/drive/folders/1N--7CovUlzZ3RqTm1KfzsabH1cIkD2xt", color:"#FAD7A0"},
+  {name:"الضعف ✖️", url:"https://drive.google.com/drive/folders/1D58FrW6YjaOGCkGb7QcAWNqQfBmi68n1", color:"#85C1E9"},
+  {name:"التقريب 🎯", url:"https://drive.google.com/drive/folders/1CiLTkpe3HVV1MYLzW0iivqicUaleaad1", color:"#F8C471"},
+  {name:"ازواج العدد ١٠ 🔟", url:"https://drive.google.com/drive/folders/1gp7gjwTolTnActny8N18kGcse5fB8Q1P", color:"#D7BDE2"},
+  {name:"ازواج العدد ١٠٠ 💯", url:"https://drive.google.com/drive/folders/1f9mJlrHLLzQp5Vt3pzq8woTDxq4qcHaw", color:"#82E0AA"},
+  {name:"مثلث الحقائق للعدد ١٠ 🔺", url:"https://drive.google.com/drive/folders/18fdYB7jkzsfEVSk3U9lVWEk6iQkuShoJ", color:"#F1948A"}
+];
+
+const sheetScriptURL = "https://script.google.com/macros/s/AKfycbzub1bZBVMxSKI883CZEmXbTWPYYokBRMTXsFxvTR9EPVMHxDa4U5ZQ1xp8rdxAcp9O/exec";
+
+function login() {
+  const student = document.getElementById("studentName").value.trim();
+  if(!student){
+    alert("الرجاء كتابة اسمك أولًا!");
+    return;
+  }
+  document.getElementById("loginBoxContainer").style.display = "none";
+  document.getElementById("lessonsTitle").style.display = "block";
+  const container = document.getElementById("lessonsContainer");
+  container.style.display = "grid";
+  
+  lessons.forEach((lesson)=>{
+    const btn = document.createElement("div");
+    btn.className = "lesson-btn";
+    btn.style.background = lesson.color;
+    btn.innerHTML = `<div class="emoji">${lesson.name.split(" ").pop()}</div><div>${lesson.name.split(" ").slice(0,-1).join(" ")}</div>`;
+    btn.onclick = () => openLesson(student, lesson);
+    container.appendChild(btn);
+  });
+}
+
+function openLesson(student, lesson){
+  const now = new Date();
+  const date = now.toLocaleDateString("ar-EG");
+  const time = now.toLocaleTimeString("ar-EG");
+  
+  fetch(`${sheetScriptURL}?student=${encodeURIComponent(student)}&lesson=${encodeURIComponent(lesson.name)}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}`)
+    .then(res=>res.text())
+    .then(()=> {
+      window.open(lesson.url, "_blank");
+    })
+    .catch(err=>alert("حدث خطأ أثناء تسجيل الدرس"));
+}
+</script>
+</body>
+</html>
